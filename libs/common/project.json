@@ -5,17 +5,9 @@
   "projectType": "library",
   "targets": {
     "test": {
-      "inputs": [
-        "default",
-        "^production",
-        "{workspaceRoot}/jest.preset.js",
-        {
-          "env": "TEST_TZ"
-        },
-        {
-          "externalDependencies": ["jest", "@nx/jest", "ts-jest"]
-        }
-      ]
+      "options": {
+        "config": "./vitest.config.ts"
+      }
     },
     "typecheck": {
       "executor": "nx:run-commands",
