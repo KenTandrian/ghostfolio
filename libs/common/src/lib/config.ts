@@ -403,6 +403,8 @@ export const SECTORS = [
   'Utilities'
 ] as const;
 
+export const DOCS_PATH = '/docs';
+
 export const STORYBOOK_PATH = '/development/storybook';
 
 export const SUBSCRIPTION_RENEWAL_OFFER_PERIOD = ms('7 days');

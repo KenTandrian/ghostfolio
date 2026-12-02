@@ -158,4 +158,31 @@ describe('HtmlTemplateMiddleware', () => {
       })
     ).toContain('content="Compare &quot;plans&quot; &amp; prices"');
   });
+
+  it.each(['/docs', '/docs/', '/docs/self-hosting/deployment'])(
+    'skips docs path %s so static docs are served',
+    (originalUrl) => {
+      (readdirSync as jest.Mock).mockReturnValue(['messages.xlf']);
+      (readFileSync as jest.Mock).mockImplementation((path: string) => {
+        return path.endsWith('index.html')
+          ? indexHtml
+          : createLocale({ productDescription: 'Compare ${name}' });
+      });
+
+      const i18nService = new I18nService();
+      i18nService.onModuleInit();
+
+      const next = jest.fn();
+      const send = jest.fn();
+
+      new HtmlTemplateMiddleware(i18nService).use(
+        { originalUrl } as Request,
+        { send } as unknown as Response,
+        next as NextFunction
+      );
+
+      expect(next).toHaveBeenCalledTimes(1);
+      expect(send).not.toHaveBeenCalled();
+    }
+  );
 });
