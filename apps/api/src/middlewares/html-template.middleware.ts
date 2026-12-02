@@ -2,6 +2,7 @@ import { environment } from '@ghostfolio/api/environments/environment';
 import { I18nService } from '@ghostfolio/api/services/i18n/i18n.service';
 import {
   DEFAULT_LANGUAGE_CODE,
+  DOCS_PATH,
   STORYBOOK_PATH,
   SUPPORTED_LANGUAGE_CODES
 } from '@ghostfolio/common/config';
@@ -217,6 +218,8 @@ export class HtmlTemplateMiddleware implements NestMiddleware {
     if (
       path.startsWith('/.well-known/') ||
       path.startsWith('/api/') ||
+      path === DOCS_PATH ||
+      path.startsWith(`${DOCS_PATH}/`) ||
       path.startsWith(STORYBOOK_PATH) ||
       this.isFileRequest(path) ||
       !environment.production
