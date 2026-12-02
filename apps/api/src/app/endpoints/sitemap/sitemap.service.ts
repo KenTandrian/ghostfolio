@@ -1,18 +1,26 @@
 import { ConfigurationService } from '@ghostfolio/api/services/configuration/configuration.service';
 import { I18nService } from '@ghostfolio/api/services/i18n/i18n.service';
-import { SUPPORTED_LANGUAGE_CODES } from '@ghostfolio/common/config';
+import { DOCS_PATH, SUPPORTED_LANGUAGE_CODES } from '@ghostfolio/common/config';
 import { personalFinanceTools } from '@ghostfolio/common/personal-finance-tools';
 import { PublicRoute } from '@ghostfolio/common/routes/interfaces/public-route.interface';
 import { publicRoutes } from '@ghostfolio/common/routes/routes';
 
 import { Injectable } from '@nestjs/common';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 
 @Injectable()
 export class SitemapService {
+  private readonly docsPages: string[];
+
   public constructor(
     private readonly configurationService: ConfigurationService,
     private readonly i18nService: I18nService
-  ) {}
+  ) {
+    this.docsPages = this.loadDocsPages(
+      join(__dirname, '..', 'docs', 'pages.json')
+    );
+  }
 
   public getBlogPosts({ currentDate }: { currentDate: string }) {
     const rootUrl = this.configurationService.get('ROOT_URL');
@@ -140,6 +148,34 @@ export class SitemapService {
       .join('\n');
   }
 
+  public getDocsRoutes({
+    currentDate,
+    manifestPath
+  }: {
+    currentDate: string;
+    manifestPath?: string;
+  }): string {
+    const rootUrl = this.configurationService.get('ROOT_URL');
+    const pages = manifestPath
+      ? this.loadDocsPages(manifestPath)
+      : this.docsPages;
+
+    return pages
+      .map((cleanPath) => {
+        const location = cleanPath
+          ? `${rootUrl}${DOCS_PATH}/${cleanPath}`
+          : `${rootUrl}${DOCS_PATH}`;
+
+        return [
+          '  <url>',
+          `    <loc>${location}</loc>`,
+          `    <lastmod>${currentDate}T00:00:00+00:00</lastmod>`,
+          '  </url>'
+        ].join('\n');
+      })
+      .join('\n');
+  }
+
   public getPersonalFinanceTools({ currentDate }: { currentDate: string }) {
     const rootUrl = this.configurationService.get('ROOT_URL');
 
@@ -186,6 +222,18 @@ export class SitemapService {
         ...this.createSitemapUrls(params, publicRoutes)
       ];
     }).join('\n');
+  }
+
+  private loadDocsPages(manifestPath: string): string[] {
+    try {
+      const parsed: unknown = JSON.parse(readFileSync(manifestPath, 'utf8'));
+
+      return Array.isArray(parsed)
+        ? parsed.filter((entry): entry is string => typeof entry === 'string')
+        : [];
+    } catch {
+      return [];
+    }
   }
 
   private createRouteSitemapUrl({

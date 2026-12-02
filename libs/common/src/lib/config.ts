@@ -400,6 +400,8 @@ export const SECTORS = [
   'Utilities'
 ] as const;
 
+export const DOCS_PATH = '/docs';
+
 export const STORYBOOK_PATH = '/development/storybook';
 
 export const SUPPORTED_LANGUAGE_CODES = [
