@@ -13,6 +13,7 @@
     "affected:lint": "nx affected:lint",
     "affected:test": "nx affected:test",
     "angular": "node --max_old_space_size=32768 ./node_modules/@angular/cli/bin/ng",
+    "build:docs": "nx run docs:build",
     "build:production": "nx run-many --target=copy-assets --all && nx run-many --targets=build,build-storybook --configuration=production --parallel=3 && npm run replace-placeholders-in-build",
     "build:storybook": "nx run ui:build-storybook",
     "database:format-schema": "prisma format",
@@ -39,6 +40,7 @@
     "replace-placeholders-in-build": "node ./replace.build.mjs",
     "start": "node dist/apps/api/main",
     "start:client": "nx run client:copy-assets && nx run client:serve --configuration=development-en --hmr -o",
+    "start:docs": "nx run docs:serve",
     "start:production": "npm run database:migrate && npm run database:seed && node main",
     "start:server": "nx run api:copy-assets && nx run api:serve --watch",
     "start:storybook": "nx run ui:storybook",
@@ -224,6 +226,7 @@
     "typescript": "6.0.3",
     "typescript-eslint": "8.67.0",
     "vite-tsconfig-paths": "6.1.1",
+    "vitepress": "1.6.4",
     "vitest": "4.1.11",
     "webpack": "5.105.2",
     "webpack-cli": "7.1.0"
