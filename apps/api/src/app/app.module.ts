@@ -19,6 +19,7 @@ import { PortfolioSnapshotQueueModule } from '@ghostfolio/api/services/queues/po
 import { RedisCacheModule } from '@ghostfolio/api/services/redis-cache/redis-cache.module';
 import {
   BULL_BOARD_ROUTE,
+  DOCS_PATH,
   THROTTLE_DEFAULT_LIMIT,
   THROTTLE_DEFAULT_TTL
 } from '@ghostfolio/common/config';
@@ -142,6 +143,8 @@ import { WatchlistModule } from './endpoints/watchlist/watchlist.module';
         `${BULL_BOARD_ROUTE}/*wildcard`,
         '/.well-known/*wildcard',
         '/api/*wildcard',
+        DOCS_PATH,
+        `${DOCS_PATH}/*wildcard`,
         '/sitemap.xml'
       ],
       rootPath: join(__dirname, '..', 'client')
@@ -149,6 +152,13 @@ import { WatchlistModule } from './endpoints/watchlist/watchlist.module';
     ServeStaticModule.forRoot({
       rootPath: join(__dirname, '..', 'client', '.well-known'),
       serveRoot: '/.well-known'
+    }),
+    ServeStaticModule.forRoot({
+      rootPath: join(__dirname, '..', 'docs'),
+      serveRoot: DOCS_PATH,
+      serveStaticOptions: {
+        extensions: ['html']
+      }
     }),
     SitemapModule,
     SubscriptionModule,

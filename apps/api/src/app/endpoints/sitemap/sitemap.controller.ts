@@ -41,6 +41,7 @@ export class SitemapController {
     response.send(
       interpolate(this.sitemapXml, {
         blogPosts: this.sitemapService.getBlogPosts({ currentDate }),
+        docsRoutes: this.sitemapService.getDocsRoutes({ currentDate }),
         personalFinanceTools: this.configurationService.get(
           'ENABLE_FEATURE_SUBSCRIPTION'
         )

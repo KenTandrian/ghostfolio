@@ -1,0 +1,31 @@
+{
+  "name": "docs",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "apps/docs",
+  "projectType": "application",
+  "targets": {
+    "build": {
+      "executor": "nx:run-commands",
+      "configurations": {
+        "production": {}
+      },
+      "options": {
+        "command": "npx vitepress build apps/docs"
+      },
+      "outputs": ["{workspaceRoot}/dist/apps/docs"]
+    },
+    "serve": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "npx vitepress dev apps/docs --port 5173"
+      }
+    },
+    "preview": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "npx vitepress preview apps/docs --port 4173"
+      }
+    }
+  },
+  "tags": []
+}

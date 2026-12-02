@@ -39,6 +39,7 @@ npm-debug.log
 .nx/self-healing
 .nx/workspace-data
 .vite
+apps/docs/.vitepress/cache
 /.sass-cache
 /connect.lock
 /coverage
